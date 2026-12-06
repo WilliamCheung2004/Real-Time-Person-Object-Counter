@@ -1,20 +1,44 @@
-# Instructions to run:
+# Real-Time Person & Object Counter
 
-- In terminal make sure you are in root dir (Coursework 2) 
-- Run node app.js on a browser preferably Chrome optionally with hardware acceleration enabled (due to performance)
-- Type http://localhost:3000/ in url
+A real-time object detection and tracking application using a live camera feed and the pre-trained COCO-SSD machine learning model.
 
-- Then just wait for Model to load to start, hope you enjoy :) !
-<br>
-## Desirable Features Attempted:
-(Note all essential features have been completed)
-### (Silver Features (5 marks))
-- Screenshot button saves annotated frame (PNG) with timestamp 
-- Basic object count by class
-- Dynamic model picker
-<br>
-### (Gold Features (10 marks))
-- Region-of-Interest: via a drawable rectangle
-- Tracking ID across frames - centroid matching
-- Batch image detection with a gallery view and CSV export of results
-- Dynamic model picker: Using YOLO‑TFJS models and comparing performance with COCO-SSD models 
+## Features
+
+- Real-time object detection using a webcam.
+- Draws bounding boxes around detected people and objects.
+- Tracks detected objects across frames using tracking IDs.
+- Counts detected objects by class.
+- Start/stop camera detection using a button.
+- Screenshot functionality to save annotated frames as PNG images with timestamps.
+- Region of Interest (ROI) selection using a drawable rectangle.
+- Batch image detection with a gallery view.
+- CSV export of detection results.
+- Dynamic model selection.
+
+## Technologies Used
+
+- JavaScript
+- Node.js
+- TensorFlow.js
+- COCO-SSD
+- HTML / CSS
+
+## How to Run
+
+1. Open a terminal in the project root directory.
+2. Install dependencies if required.
+3. Start the application:
+
+```bash
+node app.js
+```
+
+4. Open Chrome and navigate to:
+
+```text
+http://localhost:3000/
+```
+
+5. Wait for the detection model to load, then start using the application.
+
+**Note:** Hardware acceleration in Chrome is recommended for better performance.
