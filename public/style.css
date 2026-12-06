@@ -1,0 +1,531 @@
+body {
+  font-family: Arial, sans-serif;
+  font-weight: bolder;
+  font-size: 1.1vw;
+  user-select: none;
+  background-color: #333333;
+  color: white;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#warningText {
+  height: 20px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: red;
+}
+
+.title {
+  font-style: italic;
+  color: white;
+  text-align: center;
+}
+
+#versionTitle {
+  text-align: center;
+  padding-bottom: 10px;
+  margin: 0;
+}
+
+#versionInfo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  font-size: smaller;
+  font-weight: bold;
+  padding-bottom: 5px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  margin-right: 30%;
+}
+
+#status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#webcam,
+#uploadedImage,
+#uploadedVideo {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
+  background-color: black;
+  object-fit: contain;
+}
+
+#uploadedImage,
+#uploadedVideo {
+  display: none;
+}
+
+button {
+  padding: 10px;
+  margin: 5px 3px 5px 10px;
+}
+
+button:not(:disabled):hover {
+  background-color: #555555;
+  color: white;
+}
+
+#fileInput {
+  padding: 8px 16px;
+  background-color: #f0f0f0;
+  color: black;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+#modelStatus {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#rangeSlider{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#frameRate {
+  position: absolute;
+  top: -16px;
+  right: 0;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 6px 10px;
+  background-color: green;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 99;
+}
+
+span #id {
+  position: relative;
+  display: block;
+}
+
+.controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin-right: 20%;
+}
+
+#container {
+  position: relative;
+  width: 60vw;
+  height: 65vh;
+  max-width: 60vw;
+  margin: 0 auto;
+  gap: 10px;
+}
+
+#warningText {
+  text-align: center;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: transparent;
+}
+
+.yoloHighlighter {
+  position: absolute;
+  border: 3px solid blue;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.yoloBoxText {
+  position: absolute;
+  color: white;
+  background: navy;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.cocoHighlighter {
+  position: absolute;
+  border: 3px solid lime;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.cocoBoxText {
+  position: absolute;
+  color: white;
+  background: rgba(0, 128, 0, 0.8);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#drawing {
+  position: relative;
+}
+
+#drawList {
+  position: absolute;
+  list-style: none;
+  top: 45px;
+  left: 8%;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#toggleClass {
+  position: relative;
+}
+
+#classList {
+  position: absolute;
+  top: 45px;
+  left: 6%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  font-size: medium;
+  display: none;
+}
+
+#classList li label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  zoom: 1.5;
+}
+
+#debug li label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.labelText {
+  flex: 1;
+}
+
+#rangeSpeed,
+#range {
+  position: relative;
+  left: 12%;
+}
+
+#settings {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+#settingsButton {
+  position: fixed;
+  top: 10px;
+  left: 0px;
+  font-size: 20px;
+  background-color: transparent;
+  border: none;
+  padding: 12px 20px;
+  margin: 0;
+}
+
+#settingsList {
+  position: absolute;
+  top: 50px;
+  left: 0.5%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#settingsButton:hover + #settingsList,
+#settingsList:hover {
+  display: block;
+}
+
+#debug {
+  position: relative;
+}
+
+#debugButton:hover + #debugList,
+#debugList:hover {
+  display: block;
+}
+
+#debugButton:not(:hover) + #debugList {
+  display: none;
+}
+
+#debugList {
+  position: absolute;
+  top: -5px;
+  left: 100%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  white-space: nowrap;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 15px auto 0 auto;
+  padding: 0;
+}
+
+#backend {
+  position: relative;
+}
+
+#backendList {
+  position: absolute;
+  top: -20px;
+  left: 100%;
+  list-style: none;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#backendList button {
+  position: relative;
+  left: -20px;
+}
+
+#backendButton:hover + #backendList,
+#backendList:hover {
+  display: block;
+}
+
+#backendButton:not(:hover) + #backendList {
+  display: none;
+}
+
+#model {
+  position: relative;
+}
+
+#modelList {
+  position: absolute;
+  top: 0px;
+  left: 100%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#modelList li label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#modelButton:hover + #modelList,
+#modelList:hover {
+  display: block;
+}
+
+#cocoSSDList {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#cocoSSDList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: black;
+}
+
+#cocoSSDList li label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#YOLOList {
+  position: absolute;
+  top: 60%;
+  left: 100%;
+  list-style: none;
+  padding: 5px 0;
+  margin: 0;
+  background: rgb(210, 209, 209);
+  border: 1px solid #fff;
+  display: none;
+}
+
+#YOLOList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: black;
+}
+
+#YOLOList li label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+#cocoSSDChart,
+#YOLOChart {
+  position: relative;
+  display: block;
+  height: 50vh;
+  width: 80vw;
+  margin: 0 auto;
+}
+
+.dataTitle {
+  display: block;
+  position: relative;
+  text-align: center;
+  font-weight: bold;
+  margin: 0 auto;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#dataLink,
+#homeLink {
+  display: block;
+  position: absolute;
+  top: 0px;
+  right: 10px;
+  color: white;
+  text-decoration: none;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+#dataLink:visited,
+#homeLink:visited {
+  color: white;
+}
+
+.cocoChartTitle,
+.YOLOChartTitle {
+  display: block;
+  position: relative;
+  text-align: center;
+  font-size: medium;
+  font-weight: bold;
+  margin: 0 auto;
+  margin-bottom: 10px;
+}
+
+.noCoco,
+.noYOLO {
+  text-align: center;
+  font-size: medium;
+  font-weight: bold;
+  margin: 0 auto;
+  margin-bottom: 10px;
+  color: red;
+  display:none;
+}
+
+@media (max-width: 700px) {
+  body {
+    font-size: 4vw;
+  }
+
+  button {
+    padding: 1.2vh 3vw;
+    font-size: 0.8rem;
+    min-width: 15vw;
+  }
+
+  #settingsButton {
+    padding: 10px 15px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  button,
+  input {
+    padding: 1.5vh 4vw;
+    min-width: 20vw;
+    font-size: 0.75rem;
+  }
+
+  #frameRate {
+    top: -8px;
+  }
+
+  .controls {
+    gap: 2vh;
+  }
+}

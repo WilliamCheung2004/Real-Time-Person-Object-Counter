@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home Security</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <script type="module" src="/script.js" defer></script>
+    <script type="module" src="/yoloScript.js" defer></script>
+  </head>
+  <body class="main">
+    <button id="settingsButton">⚙️</button>
+
+    <div id="settings">
+      <div id="settingsList">
+        <div id="debug">
+          <button id="debugButton">Debug</button>
+
+          <ul id="debugList">
+            <li>
+              <label>
+                <span>FPS (FPS)</span>
+                <input type="checkbox" id="fps" checked />
+              </label>
+
+              <label>
+                <span>Timing (ms)</span>
+                <input type="checkbox" id="timing" />
+              </label>
+            </li>
+          </ul>
+        </div>
+
+        <div id="backend">
+          <button id="backendButton">Backend</button>
+          <ul id="backendList">
+            <li>
+              <button id="webglButton">WebGL</button>
+              <button id="cpuButton">CPU</button>
+            </li>
+          </ul>
+        </div>
+
+        <div id="model">
+          <button id="modelButton">Model</button>
+          <ul id="modelList">
+            <li>
+              <button id="coco-ssd">COCO-SSD </button>
+                <div id="cocoSSDList">
+                  <ul>
+                    <li>
+                      <label>
+                        <span>mobilenet_v1</span>
+                        <input type="checkbox" id="mobilenet_v1"/>
+                      </label>
+                    </li>
+                    <li>
+                      <label>
+                        <span>mobilenet_v2</span>
+                        <input type="checkbox" id="mobilenet_v2"/>
+                      </label>
+                    </li>
+                    <li>
+                      <label>
+                        <span>lite_mobilenet_v2</span>
+                        <input type="checkbox" id="lite_mobilenet_v2"/>
+                      </label>
+                    </li>
+                  </ul>
+
+                    <li>
+              <button id="YOLOButton">YOLO</button>
+                <div id="YOLOList">
+                  <ul>
+                    <li>
+                      <label>
+                        <span>YOLO_v8</span>
+                        <input type="checkbox" id="YOLOv8"/>
+                      </label>
+                    </li>
+                          <li>
+                      <label>
+                        <span>YOLO_v9</span>
+                        <input type="checkbox" id="YOLOv9"/>
+                      </label>
+                    </li>
+                  </ul>
+                </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="title">Home Security Using COCO-SSD</h1>
+    <h3 id="versionTitle">Version:</h3>
+
+    <div id="versionInfo">
+      <span>Size: <span id="sizeText">~18mb</span></span>
+      <span>Version: <span id="versionText"></span></span>
+      <span>Backend: <span id="backendText"></span></span>
+      <span>Model:<span id="modelText"> Lite_MobileNet_V2</span></span>
+    </div>
+
+    <span id="liveView" class="camView">
+      <div id="container">
+        <p id="frameRate">0 fps</p>
+        <video id="webcam" autoplay></video>
+        <img id="uploadedImage" />
+        <video id="uploadedVideo" controls preload="none"></video>
+        <canvas id="yoloCanvas"> </canvas>
+      </div>
+    </span>
+
+    <p id="warningText"></p>
+
+    <p id="modelStatus">
+      Please wait for model to load before enabling camera (Loading Model...)
+    </p>
+
+    <p id="status">Camera Not Enabled Currently</p>
+
+    <div class="controls">
+      <button id="enableCam" disabled>Enable Webcam</button>
+      <input
+        id="fileInput"
+        type="file"
+        accept="image/png, image/jpeg, video/mp4, video/webm, video/ogg "
+        disabled
+        multiple
+      />
+
+      <div id="toggleClass">
+        <button id="toggleClassButton" disabled>Class Selector</button>
+
+        <ul id="classList">
+          <li>
+            <label>
+              <span>One Person</span>
+              <input type="checkbox" id="person" checked />
+            </label>
+          </li>
+
+          <li>
+            <label>
+              <span>Multiple People</span>
+              <input type="checkbox" id="multiple" disabled />
+            </label>
+          </li>
+
+          <li>
+            <label>
+              <span>Everything</span>
+              <input type="checkbox" id="everything" disabled />
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div id="drawing">
+        <button id="drawingButton" disabled>✏️</button>
+        <ul id="drawList">
+          <li>
+            <button id="drawButton">Draw(OFF)</button>
+            <button id="clearButton" disabled>Clear</button>
+          </li>
+        </ul>
+      </div>
+
+      <button id="captureButton" disabled>Capture</button>
+    </div>
+
+    <div class="rangeSlider">
+      <p id="rangeSpeed">Current Confidence Threshold: 10%</p>
+      <input
+        id="range"
+        type="range"
+        min="10"
+        max="100"
+        value="10"
+        class="slider"
+        disabled
+      />
+    </div>
+
+    <a href="/data.html" id="dataLink">Data Visuals📊</a>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs/dist/tf.min.js"
+      type="text/javascript"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+  </body>
+</html>

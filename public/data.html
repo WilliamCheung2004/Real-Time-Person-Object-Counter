@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Data</title>
+    <a href="/index.html" id="homeLink">Home 🏠</a>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <script type="module" src="/data.js" defer></script>
+    <script type="module" src="/script.js" defer></script>
+  </head>
+  <body>
+    <h2 class="dataTitle">Data Visualization</h2>
+    <h3 class="cocoChartTitle">COCO-SSD Model</h3>
+    <p class="noCoco">No COCO-SSD Data Currently Available</p>
+    <div>
+      <canvas id="cocoSSDChart"></canvas>
+    </div>
+    <h3 class="YOLOChartTitle">YOLO Model</h3>
+    <p class="noYOLO">No Yolo Data Currently Available</p>
+    <div>
+      <canvas id="YOLOChart"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </body>
+</html>
